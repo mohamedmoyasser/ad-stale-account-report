@@ -61,6 +61,31 @@ Output defaults to `ad-stale-accounts-<yyyy-MM-dd>.csv` and `.html` in the curre
 
 28 checks over the pure logic: FILETIME and generalized-time parsing, DN-to-OU parsing (including escaped commas), day maths, status decisions, HTML escaping, row filtering and sorting. It needs no domain and no Windows.
 
+## What it prints
+
+Real run against the sample export in this repository:
+
+```
+PS> .\Invoke-AdStaleAccountReport.ps1 -InputCsv .\samples\sample-accounts.csv -Days 90 -OutputPath .\out
+
+Accounts checked : 6
+Rows in report   : 4
+CSV              : ./out.csv
+HTML             : ./out.html
+```
+
+`out.csv`:
+
+```
+"SamAccountName","DisplayName","ObjectType","Status","LastSeen","DaysSince","Created","Ou"
+"svc-backup","Backup service","User","Never signed in","","","2023-05-20 00:00","OU=Service Accounts,DC=contoso,DC=com"
+"a.smith","Ahmed Smith","User","Stale","2025-11-01 19:15","412","2019-03-11 00:00","OU=Sales,OU=Egypt,DC=contoso,DC=com"
+"PC-OLD01$","PC-OLD01","Computer","Stale","2026-04-22 19:15","240","2018-09-01 00:00","OU=Workstations,DC=contoso,DC=com"
+"m.hassan","Mona Hassan","User","Stale","2026-09-14 19:15","95","2021-07-02 00:00","OU=Finance,DC=contoso,DC=com"
+```
+
+The HTML report is the same data with four counters (accounts in report, stale, never signed in, disabled) and the status coloured per row.
+
 ## Notes and limits
 
 - Staleness uses `lastLogonTimestamp`, which AD replicates with up to a 14-day lag. That is fine for a 90-day question and not fine for a 3-day one. For exact last-logon data, query each domain controller's `lastLogon`.
