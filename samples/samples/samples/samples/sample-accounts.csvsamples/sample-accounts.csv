@@ -1,7 +1,0 @@
-Domain,SamAccountName,DisplayName,ObjectType,Enabled,LastLogonTimestamp,WhenCreated,DistinguishedName
-contoso.com,a.smith,Ahmed Smith,User,True,134064981228124528,20190311000000.0Z,"CN=Ahmed Smith,OU=Sales,OU=Egypt,DC=contoso,DC=com"
-contoso.com,m.hassan,Mona Hassan,User,True,134338869228124528,20210702000000.0Z,"CN=Mona Hassan,OU=Finance,DC=contoso,DC=com"
-contoso.com,s.adel,Sara Adel,User,True,134418357228124528,20240115000000.0Z,"CN=Sara Adel,OU=IT,DC=contoso,DC=com"
-contoso.com,svc-backup,Backup service,User,True,,20230520000000.0Z,"CN=Backup service,OU=Service Accounts,DC=contoso,DC=com"
-contoso.com,PC-OLD01$,PC-OLD01,Computer,True,134213589228124528,20180901000000.0Z,"CN=PC-OLD01,OU=Workstations,DC=contoso,DC=com"
-contoso.com,k.omar,Khaled Omar,User,False,133902549228124528,20200202000000.0Z,"CN=Khaled Omar,OU=Sales,DC=contoso,DC=com"
